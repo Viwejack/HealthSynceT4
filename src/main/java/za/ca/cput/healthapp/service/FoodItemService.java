@@ -7,7 +7,7 @@ import za.ca.cput.healthapp.repository.IRepository;
 
 import java.util.List;
 
-public class FoodItemService implements IService<FoodItem, String>{
+public class FoodItemService implements IFoodItemService{
     private static IFoodItemService serviceInstance = null;
     private final IFoodItemRepository repository;
 
@@ -29,8 +29,8 @@ public class FoodItemService implements IService<FoodItem, String>{
     @Override
     public FoodItem update(FoodItem t) { return repository.update(t); }
 
-    @Override
-    public boolean delete(String id) { return repository.delete(id); }
+//    @Override
+//    public boolean delete(String id) { return repository.delete(id); }
 
     @Override
     public List<FoodItem> getAll() { return repository.getAll(); }
