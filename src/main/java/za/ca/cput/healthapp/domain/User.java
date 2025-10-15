@@ -4,21 +4,21 @@ import lombok.*;
 @Entity @Table(name = "user")
 @Getter
 @Setter
-@NoArgsConstructor(force = true)
+@NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private final String id;
-    private final String username;
-    private final String email;
-    private final String passwordHash;
-    private final int age;
-    private final String gender;
-    private final double height;
-    private final double weight;
-    private final String themePreference;
+    private String id;
+    private String username;
+    private String email;
+    private String passwordHash;
+    private int age;
+    private String gender;
+    private double height;
+    private double weight;
+    private String themePreference;
 
     private User(Builder builder) {
         this.id = builder.id;

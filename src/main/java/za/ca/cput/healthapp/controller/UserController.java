@@ -1,6 +1,5 @@
 package za.ca.cput.healthapp.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import za.ca.cput.healthapp.domain.User;
 import za.ca.cput.healthapp.service.IUserService;
@@ -9,11 +8,10 @@ import za.ca.cput.healthapp.service.UserService;
 import java.util.List;
 
 @RestController
-@RequestMapping("/users")
+@RequestMapping("/healthapp/user")
 public class UserController {
     private final IUserService service;
-//
-//    @Autowired
+
     public UserController() {
         this.service = UserService.getServiceRepo();
     }
@@ -33,10 +31,10 @@ public class UserController {
         return service.update(user);
     }
 
-//    @DeleteMapping("/delete/{id}")
-//    public boolean delete(@PathVariable String id) {
-//        return service.delete(id);
-//    }
+    @DeleteMapping("/delete/{id}")
+    public boolean delete(@PathVariable String id) {
+        return service.delete(id);
+    }
 
     @GetMapping("/findAll")
     public List<User> findAll() { return service.getAll(); }

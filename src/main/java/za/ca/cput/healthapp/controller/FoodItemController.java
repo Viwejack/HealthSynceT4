@@ -1,6 +1,5 @@
 package za.ca.cput.healthapp.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import za.ca.cput.healthapp.domain.FoodItem;
 import za.ca.cput.healthapp.service.FoodItemService;
@@ -8,6 +7,8 @@ import za.ca.cput.healthapp.service.IFoodItemService;
 
 import java.util.List;
 
+@RestController
+@RequestMapping("/healthapp/fooditem")
 public class FoodItemController {
     private final IFoodItemService service;
 
@@ -30,10 +31,10 @@ public class FoodItemController {
         return service.update(item);
     }
 
-//    @DeleteMapping("/delete/{id}")
-//    public boolean delete(@PathVariable String id) {
-//        return service.delete(id);
-//    }
+    @DeleteMapping("/delete/{id}")
+    public boolean delete(@PathVariable String id) {
+        return service.delete(id);
+    }
 
     @GetMapping("/findAll")
     public List<FoodItem> findAll() {

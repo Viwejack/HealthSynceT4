@@ -10,14 +10,16 @@ import lombok.*;
 public class FoodItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private final String id;
-    private final String name;
-    private final double caloriesPerServing;
-    private final double carbs;
-    private final double protein;
-    private final double fat;
-    private final double sugar;
-    private final ServingSizeType servingSizeType;
+    private String id;
+    private String name;
+    private double caloriesPerServing;
+    private double carbs;
+    private double protein;
+    private double fat;
+    private double sugar;
+    private ServingSizeType servingSizeType;
+
+    public FoodItem() {}
 
     private FoodItem(Builder builder) {
         this.id = builder.id;
